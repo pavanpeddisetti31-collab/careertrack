@@ -11,8 +11,15 @@ from werkzeug.utils import secure_filename
 from .extensions import db, limiter
 from .models import ActivityLog, Interview, JobApplication, Notification, Resume
 from .services import (
-    analytics, application_data, application_query, body, integer, interview_data,
-    log, owned, refresh_reminders,
+    analytics,
+    application_data,
+    application_query,
+    body,
+    integer,
+    interview_data,
+    log,
+    owned,
+    refresh_reminders,
 )
 
 api = Blueprint("api", __name__)
@@ -28,9 +35,16 @@ def require_login():
 def applications():
     page = integer(request.args.get("page", 1), "page", 1, 1000000)
     per_page = integer(request.args.get("per_page", 12), "per_page", 1, 100)
-    result = db.paginate(application_query(request.args), page=page, per_page=per_page, error_out=False)
-    return jsonify(items=[item.to_dict() for item in result.items], total=result.total,
-                   page=page, pages=result.pages, per_page=per_page)
+    result = db.paginate(
+        application_query(request.args), page=page, per_page=per_page, error_out=False
+    )
+    return jsonify(
+        items=[item.to_dict() for item in result.items],
+        total=result.total,
+        page=page,
+        pages=result.pages,
+        per_page=per_page,
+    )
 
 
 @api.post("/applications")
@@ -79,13 +93,21 @@ def get_analytics():
 @api.get("/board")
 def board():
     # The board includes every record; normal list pagination must not hide cards.
-    items = db.session.scalars(db.select(JobApplication).where(JobApplication.user_id == current_user.id).order_by(JobApplication.updated_at.desc())).all()
+    items = db.session.scalars(
+        db.select(JobApplication)
+        .where(JobApplication.user_id == current_user.id)
+        .order_by(JobApplication.updated_at.desc())
+    ).all()
     return jsonify(items=[item.to_dict() for item in items])
 
 
 @api.get("/interviews")
 def interviews():
-    items = db.session.scalars(db.select(Interview).where(Interview.user_id == current_user.id).order_by(Interview.scheduled_at)).all()
+    items = db.session.scalars(
+        db.select(Interview)
+        .where(Interview.user_id == current_user.id)
+        .order_by(Interview.scheduled_at)
+    ).all()
     return jsonify(items=[item.to_dict() for item in items])
 
 
@@ -119,7 +141,11 @@ def delete_interview(identifier):
 
 @api.get("/resumes")
 def resumes():
-    items = db.session.scalars(db.select(Resume).where(Resume.user_id == current_user.id).order_by(Resume.created_at.desc())).all()
+    items = db.session.scalars(
+        db.select(Resume)
+        .where(Resume.user_id == current_user.id)
+        .order_by(Resume.created_at.desc())
+    ).all()
     return jsonify(items=[item.to_dict() for item in items])
 
 
@@ -143,12 +169,16 @@ def upload_resume():
             raise ValueError
     except Exception:
         abort(422, description="Use a readable, unencrypted PDF with 1–100 pages.")
-    count = db.session.scalar(db.select(func.count()).select_from(Resume).where(Resume.user_id == current_user.id))
+    count = db.session.scalar(
+        db.select(func.count()).select_from(Resume).where(Resume.user_id == current_user.id)
+    )
     if count >= 20:
         abort(422, description="You can store up to 20 resumes. Delete an older version first.")
     storage_name = uuid.uuid4().hex + ".pdf"
     path = Path(current_app.config["UPLOAD_FOLDER"]) / storage_name
-    item = Resume(user_id=current_user.id, original_name=name, storage_name=storage_name, size=len(content))
+    item = Resume(
+        user_id=current_user.id, original_name=name, storage_name=storage_name, size=len(content)
+    )
     try:
         path.write_bytes(content)
         db.session.add(item)
@@ -167,9 +197,16 @@ def resume_file(identifier):
     path = Path(current_app.config["UPLOAD_FOLDER"]) / item.storage_name
     if not path.is_file():
         abort(404, description="Resume file is missing. Please upload it again.")
-    response = send_file(path, mimetype="application/pdf", as_attachment=request.args.get("download") == "1", download_name=item.original_name)
+    response = send_file(
+        path,
+        mimetype="application/pdf",
+        as_attachment=request.args.get("download") == "1",
+        download_name=item.original_name,
+    )
     # Isolate the PDF viewer from the application's origin and any active PDF content.
-    response.headers["Content-Security-Policy"] = "sandbox; default-src 'none'; frame-ancestors 'none'"
+    response.headers["Content-Security-Policy"] = (
+        "sandbox; default-src 'none'; frame-ancestors 'none'"
+    )
     return response
 
 
@@ -177,7 +214,11 @@ def resume_file(identifier):
 def delete_resume(identifier):
     item = owned(Resume, identifier)
     # Detach first: composite foreign keys must never be left dangling.
-    db.session.execute(db.update(JobApplication).where(JobApplication.user_id == current_user.id, JobApplication.resume_id == item.id).values(resume_id=None))
+    db.session.execute(
+        db.update(JobApplication)
+        .where(JobApplication.user_id == current_user.id, JobApplication.resume_id == item.id)
+        .values(resume_id=None)
+    )
     path = Path(current_app.config["UPLOAD_FOLDER"]) / item.storage_name
     log("resume.deleted", f"Deleted {item.original_name}.")
     db.session.delete(item)
@@ -193,15 +234,51 @@ def delete_resume(identifier):
 @api.get("/activity")
 def activity():
     page = integer(request.args.get("page", 1), "page", 1, 1000000)
-    result = db.paginate(db.select(ActivityLog).where(ActivityLog.user_id == current_user.id).order_by(ActivityLog.created_at.desc(), ActivityLog.id.desc()), page=page, per_page=25, error_out=False)
-    return jsonify(items=[{"id": row.id, "action": row.action, "message": row.message, "created_at": row.created_at.isoformat() + "Z"} for row in result.items], page=page, pages=result.pages, total=result.total)
+    result = db.paginate(
+        db.select(ActivityLog)
+        .where(ActivityLog.user_id == current_user.id)
+        .order_by(ActivityLog.created_at.desc(), ActivityLog.id.desc()),
+        page=page,
+        per_page=25,
+        error_out=False,
+    )
+    return jsonify(
+        items=[
+            {
+                "id": row.id,
+                "action": row.action,
+                "message": row.message,
+                "created_at": row.created_at.isoformat() + "Z",
+            }
+            for row in result.items
+        ],
+        page=page,
+        pages=result.pages,
+        total=result.total,
+    )
 
 
 @api.get("/notifications")
 def notifications():
     refresh_reminders()
-    items = db.session.scalars(db.select(Notification).where(Notification.user_id == current_user.id).order_by(Notification.created_at.desc()).limit(100)).all()
-    return jsonify(items=[{"id": item.id, "message": item.message, "link": item.link, "read": item.read, "created_at": item.created_at.isoformat() + "Z"} for item in items])
+    items = db.session.scalars(
+        db.select(Notification)
+        .where(Notification.user_id == current_user.id)
+        .order_by(Notification.created_at.desc())
+        .limit(100)
+    ).all()
+    return jsonify(
+        items=[
+            {
+                "id": item.id,
+                "message": item.message,
+                "link": item.link,
+                "read": item.read,
+                "created_at": item.created_at.isoformat() + "Z",
+            }
+            for item in items
+        ]
+    )
 
 
 @api.patch("/notifications/<int:identifier>")
