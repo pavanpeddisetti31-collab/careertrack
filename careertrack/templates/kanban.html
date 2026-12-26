@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">FROM POSSIBILITY TO PROGRESS</div><h1>Your opportunity pipeline<span class="accent">.</span></h1><p>Drag a card to update its status. Use the card’s status menu on touch or keyboard.</p></div><a class="btn btn-primary" href="{{ url_for('pages.new_application') }}">{{ icon('plus') }} Add application</a></div>
+<div class="board-toolbar"><span class="board-indicator"></span><strong>All opportunities</strong><span class="text-muted" id="board-count">Loading…</span><span class="ms-auto small text-muted">Changes save automatically</span></div><div class="kanban-board" id="kanban-board" aria-busy="true"><div class="loading-state"><span class="spinner-border spinner-border-sm"></span> Loading your pipeline…</div></div><div class="board-hint">{{ icon('columns') }} Scroll horizontally to explore all eight stages.</div>
+{% endblock %}
