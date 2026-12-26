@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% macro error_content() %}<div class="error-page"><span class="eyebrow">LET’S GET YOU BACK ON TRACK</span><h1>{{ code }}</h1><h2>{{ 'Page not found' if code == 404 else 'Unable to complete this request' }}</h2><p>{{ message }}</p><a class="btn btn-primary" href="{{ url_for('pages.dashboard') if current_user.is_authenticated else url_for('auth.login') }}">Back to workspace {{ icon('arrow') }}</a></div>{% endmacro %}
+{% block content %}{{ error_content() }}{% endblock %}
+{% block auth_content %}{{ error_content() }}{% endblock %}

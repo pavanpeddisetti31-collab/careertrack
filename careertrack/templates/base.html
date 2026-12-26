@@ -1,0 +1,45 @@
+{% from 'macros.html' import icon, badge, empty %}
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="CareerTrack brings your job search into focus. Manage applications, interviews, and resumes in one private workspace.">
+  <title>{{ title|default('Your next chapter') }} · CareerTrack</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script defer src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{{ active|default('auth') }}">
+<a href="#main" class="skip-link">Skip to content</a>
+{% if current_user.is_authenticated %}
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="brand" href="{{ url_for('pages.dashboard') }}"><span class="brand-symbol">{{ icon('chart') }}</span>CareerTrack<span class="brand-dot">.</span></a>
+  <div class="workspace-label">PERSONAL WORKSPACE <span class="workspace-dot"></span></div>
+  <nav class="nav flex-column">
+    {% for key, label, symbol, endpoint in [('dashboard','Overview','grid','pages.dashboard'),('applications','Applications','briefcase','pages.applications'),('kanban','Pipeline','columns','pages.kanban'),('interviews','Interviews','calendar','pages.interviews'),('resumes','Resume library','file','pages.resumes'),('reports','Reports & insights','chart','pages.reports')] %}
+    <a class="nav-link {{ 'active' if active == key else '' }}" href="{{ url_for(endpoint) }}" {% if active == key %}aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ label }}</span>{% if key == 'kanban' %}<span class="nav-tag">BOARD</span>{% endif %}</a>
+    {% endfor %}
+    <div class="nav-divider"></div><span class="nav-caption">WORKSPACE</span>
+    <a class="nav-link {{ 'active' if active == 'activity' else '' }}" href="{{ url_for('pages.activity') }}">{{ icon('clock') }}Activity history</a>
+    <a class="nav-link {{ 'active' if active == 'notifications' else '' }}" href="{{ url_for('pages.notifications') }}">{{ icon('bell') }}Reminders{% if reminder_count %}<span class="count-badge">{{ reminder_count }}</span>{% endif %}</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="focus-note">{{ icon('target') }}<strong>Your next chapter starts here.</strong><p>Small steps. Consistent progress.</p><a href="{{ url_for('pages.new_application') }}">Add an opportunity {{ icon('arrow') }}</a></div>
+  <a class="profile-link" href="{{ url_for('auth.profile') }}"><span class="avatar">{{ current_user.name[:1]|upper }}</span><span><strong>{{ current_user.name }}</strong><small>Personal account</small></span>{{ icon('chevron') }}</a></div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+<div class="app-frame">
+  <header class="topbar"><div class="d-flex align-items-center gap-3"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">{{ icon('menu') }}</button><div class="breadcrumb-line">Workspace <span>/</span> <strong>{{ title }}</strong></div></div><div class="topbar-actions"><span class="private-label"><span></span> Your private workspace</span><button class="icon-button" id="theme-toggle" aria-label="Switch color theme">{{ icon('sun') }}</button><a class="icon-button notification-button" href="{{ url_for('pages.notifications') }}" aria-label="Reminders{% if reminder_count %}, {{ reminder_count }} unread{% endif %}">{{ icon('bell') }}{% if reminder_count %}<span class="notification-dot"></span>{% endif %}</a><a class="avatar avatar-small" href="{{ url_for('auth.profile') }}" aria-label="Profile">{{ current_user.name[:1]|upper }}</a></div></header>
+  <main id="main" class="main-content" tabindex="-1">{% block content %}{% endblock %}<footer class="app-footer"><span>CareerTrack <span class="text-muted">/</span> Make your next move count.</span><span>Built for your next chapter</span></footer></main>
+</div>
+{% else %}<main id="main" tabindex="-1">{% block auth_content %}{% endblock %}</main>{% endif %}
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" aria-live="polite" aria-atomic="true">
+{% for category, message in get_flashed_messages(with_categories=True) %}<div class="toast show flash-toast" role="status"><div class="toast-body d-flex justify-content-between align-items-center gap-3"><span>{{ message }}</span><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Dismiss notification"></button></div></div>{% endfor %}
+</div>
+<dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-icon">{{ icon('trash') }}</div><h2 id="confirm-title">Delete this record?</h2><p id="confirm-message"></p><div class="d-flex justify-content-end gap-2"><button class="btn btn-light" id="confirm-cancel">Cancel</button><button class="btn btn-danger" id="confirm-accept">Delete</button></div></dialog>
+{% block scripts %}{% endblock %}
+</body></html>
