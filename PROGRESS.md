@@ -23,12 +23,17 @@
 
 ## Completed
 - Workspace inspection and implementation plan.
+- Phase 1: Flask factory, environment config, local virtual environment, pinned dependencies, local Git initialization.
+- Phase 2: six relational models, composite ownership constraints, generated Alembic migration applied to SQLite; registration/login/logout/profile/password-change implementation.
+- Phase 3: ownership-scoped application REST API, shared validation, SQL search/filter/sort/pagination; analytics aggregates and audit events.
 
 ## Pending
-- Phases 1–7 implementation and verification.
+- Finish interface and workflow pages; execute security tests and runtime checks; documentation/CI/deployment delivery.
 
 ## Test results
 - No tests executed yet.
+- `flask db init`, `flask db migrate`, and `flask db upgrade` completed successfully against local SQLite.
 
 ## Known limitations
 - Production deployment and PostgreSQL integration require external infrastructure; neither will be claimed as verified without running it.
+- System `python`/`py` aliases are broken; use the project `.venv/Scripts/python.exe`. Runtime found at the existing Python313 installation.
