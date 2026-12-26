@@ -1,0 +1,48 @@
+name: CareerTrack checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: ruff check careertrack tests migrations scripts wsgi.py gunicorn.conf.py
+      - run: ruff format --check careertrack tests migrations scripts wsgi.py gunicorn.conf.py
+      - run: node --check careertrack/static/app.js
+      - run: pytest --cov=careertrack --cov-report=term-missing --cov-report=xml --cov-fail-under=85
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqlite-coverage
+          path: coverage.xml
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: careertrack_test
+          POSTGRES_DB: careertrack_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U careertrack_test"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://careertrack_test@localhost:5432/careertrack_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest --tb=short
