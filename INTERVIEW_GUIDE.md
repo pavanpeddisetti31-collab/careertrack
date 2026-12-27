@@ -14,7 +14,7 @@ The goal is useful coordination, not automated job submissions. It does not scra
 
 ## 3. Explain it in 60 seconds
 
-> I built CareerTrack to organize the entire job-search workflow. It uses Flask with an application factory and blueprints, SQLAlchemy models, and a Bootstrap/Vanilla JavaScript frontend. Users can manage applications through eight stages, schedule multiple interview rounds, attach private PDF resume versions, and review real analytics. Every database query is scoped to the signed-in user, and composite foreign keys prevent cross-user associations. I added CSRF protection, scrypt password hashing, session revocation, input validation, rate limiting, migrations, CSV protection, and automated tests. The final local suite passed 91 tests with 96.95% backend coverage. Render and PostgreSQL CI configurations are prepared; I would validate them in staging before calling the hosted service production-ready.
+> I built CareerTrack to organize the entire job-search workflow. It uses Flask with an application factory and blueprints, SQLAlchemy models, and a Bootstrap/Vanilla JavaScript frontend. Users can manage applications through eight stages, schedule multiple interview rounds, attach private PDF resume versions, and review real analytics. Every database query is scoped to the signed-in user, and composite foreign keys prevent cross-user associations. I added CSRF protection, scrypt password hashing, session revocation, input validation, rate limiting, migrations, CSV protection, and automated tests. The final local suite passed 91 tests with 96.95% backend coverage. PostgreSQL CI passed after publication; I would still validate the Render deployment in staging before calling the hosted service production-ready.
 
 Say this naturally. Be ready to demonstrate each claim rather than memorizing a script.
 
@@ -170,7 +170,7 @@ I would first measure slow queries, add appropriate database indexes and monitor
 
 ### What tests did you actually run?
 
-The final local Pytest run passed 91 tests with 96.95% backend statement coverage on Windows/Python 3.13.1. I also ran Ruff lint/format checks, JavaScript syntax checks, dependency consistency checks, migrations, and a local HTTP health check. Browser review covered sign-in, charts, search, persistent board status changes, interview editing, themes, and mobile navigation. I have not run the hosted Render deployment or remote PostgreSQL CI yet.
+The final local Pytest run passed 91 tests with 96.95% backend statement coverage on Windows/Python 3.13.1. I also ran Ruff lint/format checks, JavaScript syntax checks, dependency consistency checks, migrations, and a local HTTP health check. Browser review covered sign-in, charts, search, persistent board status changes, interview editing, themes, and mobile navigation. The published code also passed GitHub Actions SQLite and PostgreSQL jobs. The hosted Render deployment remains unverified.
 
 ### What would you improve before a large public launch?
 

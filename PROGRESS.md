@@ -38,7 +38,7 @@
 
 ## Pending external actions (not blockers to local use)
 - Hosted resource provisioning still requires user approval. GitHub publication was approved and completed.
-- GitHub Actions SQLite/PostgreSQL checks were triggered by publication; see the repository Actions tab for results.
+- GitHub Actions SQLite/PostgreSQL checks both passed after publication; hosted deployment acceptance remains pending.
 - Provision approved PostgreSQL/Redis/storage in staging, verify migrations and workflow acceptance on Render, and perform backup/restore checks before a public launch.
 
 ## Test results
@@ -83,4 +83,4 @@
 - Seven original phase commits pushed to `main`; remote head verified against local commit `f0ccea658ab394a171c900d587b48b9bbed9a6b8`.
 - Pre-publication history scan checked every reachable blob for ignored data paths, the actual local signing secret, GitHub token patterns, and private-key markers: passed.
 - No `.env`, local database, uploaded resumes, logs, virtual environment, or local credential was published.
-- Remote CI started for SQLite and PostgreSQL. Publication does not deploy the application or provision paid services.
+- Remote CI completed successfully for both SQLite and PostgreSQL on the original published code (f0ccea6): https://github.com/pavanpeddisetti31-collab/careertrack/actions/runs/52108915587. Documentation-only follow-ups use [skip ci]. Publication does not deploy the application or provision paid services.

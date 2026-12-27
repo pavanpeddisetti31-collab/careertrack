@@ -18,7 +18,7 @@ Tests create and drop a separate database and use temporary upload directories. 
 
 Coverage includes registration validation and duplicates, password hashing, authentication/logout, profile/password changes, cross-session revocation, CSRF, CRUD, every status transition, search/filter/pagination/sort, JSON validation, XSS escaping, URL validation, unauthorized reads/mutations, cross-user applications/interviews/resumes/notifications/reports, real analytics, PDF parsing/type/size/encryption/page validation, download authorization, resume detachment, interview cascades and completion, reminders, CSV formula escaping, monthly reports, all authenticated page routes, migrations up/down/up, DB constraints, production configuration/cookies/headers, demo generation, and failed health checks.
 
-The `TEST_DATABASE_URL` environment variable switches the main suite to a disposable PostgreSQL database. **The fixture creates/drops tables; never point it at real data.** The migration round-trip test still uses its own temporary SQLite database. GitHub Actions supplies PostgreSQL separately; the first remote run was triggered on publication. See the repository Actions tab for its current result.
+The `TEST_DATABASE_URL` environment variable switches the main suite to a disposable PostgreSQL database. **The fixture creates/drops tables; never point it at real data.** The migration round-trip test still uses its own temporary SQLite database. GitHub Actions supplies PostgreSQL separately; the first remote run passed both SQLite and PostgreSQL jobs on the original published code. [View the successful run](https://github.com/pavanpeddisetti31-collab/careertrack/actions/runs/52108915587).
 
 ## Actual local results
 
