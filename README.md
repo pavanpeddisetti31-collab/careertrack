@@ -107,20 +107,18 @@ Tests use a separate temporary database and upload directory, with **CSRF enable
 
 Success rate means **current offers ÷ all applications currently beyond Saved**. Trends count applications currently beyond Saved, grouped by their application date. Monthly reports show **current statuses of applications dated within that month**, not historical snapshots. These definitions are visible in the product and avoid overstating progress.
 
-## Publish to GitHub when you are ready
+## GitHub repository
 
-Local phase commits are prepared. No remote was created and nothing was pushed.
+Published with approval: **[pavanpeddisetti31-collab/careertrack](https://github.com/pavanpeddisetti31-collab/careertrack)**. The original seven development-phase commits are preserved on `main`.
 
-1. Review `git status`, `git log --oneline`, and `git ls-files`. Confirm no secrets, `.env`, database, resumes, logs, or personal screenshots are tracked.
-2. Create an empty GitHub repository named `careertrack`. Do not initialize it with an extra README.
-3. Run these commands yourself after approving publication:
+Clone the project:
 
 ```bash
-git remote add origin https://github.com/YOUR_USERNAME/careertrack.git
-git push -u origin main
+git clone https://github.com/pavanpeddisetti31-collab/careertrack.git
+cd careertrack
 ```
 
-GitHub Actions is configured but has not been run remotely. Add the repository description, screenshots, and topics such as `flask`, `python`, `sqlalchemy`, `job-tracker`, and `portfolio-project`. Use only fictional data for public demos.
+Follow the installation instructions above. Check [GitHub Actions](https://github.com/pavanpeddisetti31-collab/careertrack/actions) for current SQLite/PostgreSQL CI results. Before every future push, review tracked files to keep secrets, databases, uploads, credentials, logs, and personal data private. Public screenshots use fictional records only.
 
 ## Deployment and practical limits
 

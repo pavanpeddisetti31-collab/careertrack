@@ -12,7 +12,7 @@
 ## Initial inspection
 - Workspace is empty; no unrelated files or existing Git repository were found.
 - Windows PowerShell and Git are available. The installed Python 3.13.1 executable was found directly; the `python`/`py` aliases are broken.
-- No remote repository was created or pushed, and no hosted resources were provisioned.
+- Initial delivery created no remote or hosted resources. Subsequently, the user explicitly approved GitHub publication; see publication status below. No hosting resources have been provisioned.
 
 ## Technical decisions
 - Flask factory + separate auth, API, and page blueprints; SQLAlchemy and Alembic migrations.
@@ -37,8 +37,8 @@
 - Phase 7: README, MIT license, API/schema/architecture/testing/deployment docs, beginner interview guide, safe environment/sample scripts, screenshots, GitHub Actions SQLite/PostgreSQL configuration, Gunicorn/Render configuration, and local phase commits.
 
 ## Pending external actions (not blockers to local use)
-- User review and approval before public GitHub publishing or hosted resource provisioning.
-- Run GitHub Actions in the eventual repository, including its PostgreSQL service job.
+- Hosted resource provisioning still requires user approval. GitHub publication was approved and completed.
+- GitHub Actions SQLite/PostgreSQL checks were triggered by publication; see the repository Actions tab for results.
 - Provision approved PostgreSQL/Redis/storage in staging, verify migrations and workflow acceptance on Render, and perform backup/restore checks before a public launch.
 
 ## Test results
@@ -75,4 +75,12 @@
 ## Local handoff
 - Running preview: `http://127.0.0.1:5002` (hidden background Waitress process started during verification).
 - `.env`, local database, demo credentials, logs, `.venv`, and uploaded content are excluded from Git. Register your own account or generate a new isolated demo account using `seed-demo --email another@example.test`.
-- Local commits follow setup, schema/auth, API, frontend, workflow, verification, and documentation/deployment phases. No remote is configured.
+- Commits follow setup, schema/auth, API, frontend, workflow, verification, and documentation/deployment phases. `origin` now points to the approved public GitHub repository.
+
+## GitHub publication
+- User explicitly authorized publication on 2026-12-27.
+- Public repository: https://github.com/pavanpeddisetti31-collab/careertrack
+- Seven original phase commits pushed to `main`; remote head verified against local commit `f0ccea658ab394a171c900d587b48b9bbed9a6b8`.
+- Pre-publication history scan checked every reachable blob for ignored data paths, the actual local signing secret, GitHub token patterns, and private-key markers: passed.
+- No `.env`, local database, uploaded resumes, logs, virtual environment, or local credential was published.
+- Remote CI started for SQLite and PostgreSQL. Publication does not deploy the application or provision paid services.

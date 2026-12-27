@@ -59,6 +59,6 @@ Verify registration/login/logout and rate limiting; cookie flags and HTTPS; appl
 
 ## CI and ongoing maintenance
 
-GitHub Actions runs lint/format, JavaScript syntax, backend tests with an 85% coverage floor, and a PostgreSQL 17 service job. The PostgreSQL job uses trust authentication only inside the isolated CI runner service; production must use provider-managed credentials/TLS. The job is configured, not reported as remotely executed.
+GitHub Actions runs lint/format, JavaScript syntax, backend tests with an 85% coverage floor, and a PostgreSQL 17 service job. The PostgreSQL job uses trust authentication only inside the isolated CI runner service; production must use provider-managed credentials/TLS. The initial remote run was triggered after approved GitHub publication; check the repository Actions tab for its result.
 
 Keep dependencies and vendored assets updated, audit them before public production use, configure monitoring, test backups, and use a dedicated staging database for migrations. PostgreSQL, Redis, Gunicorn-on-Linux, and hosted Render acceptance are not locally verified in this delivery.
